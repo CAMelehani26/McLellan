@@ -363,6 +363,20 @@ a { text-decoration:none; color:inherit; }
 }
 
 
+/* ── MEET CLAIRE VIDEO ── */
+.video-section { padding:96px 80px 16px; max-width:1260px; margin:0 auto; text-align:center; }
+.video-section .section-label { margin-bottom:18px; }
+.video-title { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.2; color:#f0ece4; margin:0 0 36px; }
+.video-frame { position:relative; border:1px solid rgba(201,169,110,0.45); padding:10px; background:rgba(0,0,0,0.15); }
+.video-frame video { width:100%; height:auto; display:block; background:#0f2326; }
+.claire-video-mobile { display:none !important; }
+@media(max-width:768px) {
+  .video-section { padding:64px 24px 8px; }
+  .video-frame { max-width:420px; margin:0 auto; padding:6px; }
+  .claire-video-desktop { display:none !important; }
+  .claire-video-mobile { display:block !important; max-height:82vh; object-fit:contain; }
+}
+
 /* ── Legibilidad publico adulto: letra clara, sin excederse ── */
 .about-copy .about-p, .about-copy .rec-block { font-size:17px !important; line-height:1.75 !important; color:rgba(30,58,62,0.85) !important; }
 .about-copy .about-p strong { color:#8a6d43; font-weight:700; }
@@ -537,6 +551,20 @@ h1.hero-name.hero-name { color:#f0ece4; }
       </div>
     </div>
     <a href="https://mclellanlawgroup.lawbrokr.com/?landed_url=https%3A%2F%2Fwww.mclellanlawgroup.com%2Fclaire-melehani&engaged_url=https%3A%2F%2Fwww.mclellanlawgroup.com%2Fcontact-us" class="hero-cta reveal reveal-d7">Get My Free Consultation <span>→</span></a>
+  </div>
+</section>
+
+<!-- MEET CLAIRE VIDEO -->
+<section class="video-section">
+  <div class="section-label reveal">Meet Claire</div>
+  <h2 class="video-title reveal reveal-d1">A Word From Claire</h2>
+  <div class="video-frame reveal reveal-d2">
+    <video class="claire-video-desktop" controls playsinline preload="metadata" aria-label="Video: Claire Melehani introduces her practice">
+      <source src="https://vid.cdn-website.com/9df80dfc/videos/9088def0-f669-411b-80b6-4d3640a7b384_Claire-s-web-video-V3-v.mp4#t=0.1" type="video/mp4">
+    </video>
+    <video class="claire-video-mobile" controls playsinline preload="metadata" aria-label="Video: Claire Melehani introduces her practice">
+      <source src="https://vid.cdn-website.com/9df80dfc/videos/8140c953-7e75-4988-8cbe-e8ec701b8fe7_Claire-s-web-video-MOBILE-v.mp4#t=0.1" type="video/mp4">
+    </video>
   </div>
 </section>
 
