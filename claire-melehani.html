@@ -364,17 +364,31 @@ a { text-decoration:none; color:inherit; }
 
 
 /* ── MEET CLAIRE VIDEO ── */
-.video-section { padding:96px 80px 16px; max-width:1260px; margin:0 auto; text-align:center; }
-.video-section .section-label { margin-bottom:18px; }
-.video-title { font-family:'DM Serif Display',serif; font-weight:400; font-size:clamp(28px, 3vw, 40px); line-height:1.2; color:#f0ece4; margin:0 0 36px; }
-.video-frame { position:relative; border:1px solid rgba(201,169,110,0.45); padding:10px; background:rgba(0,0,0,0.15); }
-.video-frame video { width:100%; height:auto; display:block; background:#0f2326; }
-.claire-video-mobile { display:none !important; }
+.video-section { box-sizing:border-box !important; width:100% !important; max-width:1400px !important; margin:0 auto !important; padding:64px 80px 24px !important; display:grid !important; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) !important; gap:56px !important; align-items:center !important; text-align:left !important; }
+.video-section *, .video-section *::before, .video-section *::after { box-sizing:border-box; }
+.video-section .video-frame { position:relative !important; border:1px solid rgba(201,169,110,0.55) !important; padding:10px !important; background:rgba(0,0,0,0.18) !important; margin:0 !important; width:100% !important; }
+.video-section .video-frame::after { content:''; position:absolute; right:-14px; bottom:-14px; width:42%; height:42%; border-right:2px solid #b9986a; border-bottom:2px solid #b9986a; pointer-events:none; }
+.video-section .video-frame video { width:100% !important; height:auto !important; display:block !important; background:#0f2326 !important; margin:0 !important; }
+.video-section .video-frame video.claire-video-mobile { display:none !important; }
+.video-section .video-copy { display:flex; flex-direction:column; }
+.video-section .section-label { margin:0 0 16px !important; text-align:left !important; }
+.video-section h2.video-title { font-family:'DM Serif Display',serif !important; font-weight:400 !important; font-style:normal !important; text-transform:none !important; letter-spacing:0 !important; font-size:clamp(30px, 2.8vw, 42px) !important; line-height:1.15 !important; color:#f0ece4 !important; margin:0 0 18px !important; text-align:left !important; }
+.video-section h2.video-title em { font-style:italic !important; color:#c9a96e !important; }
+.video-section .video-intro { font-size:17px !important; line-height:1.65 !important; color:rgba(240,236,228,0.82) !important; margin:0 0 26px !important; }
+.video-section .video-areas { list-style:none !important; margin:0 0 30px !important; padding:22px 0 0 !important; border-top:1px solid rgba(201,169,110,0.35) !important; display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px 20px !important; }
+.video-section .video-areas li { position:relative; padding-left:18px !important; font-size:15px !important; line-height:1.4 !important; color:#f0ece4 !important; font-weight:500 !important; margin:0 !important; }
+.video-section .video-areas li::before { content:''; position:absolute; left:0; top:8px; width:7px; height:7px; background:#b9986a; transform:rotate(45deg); }
+.video-section .video-cta { display:inline-flex !important; align-items:center; gap:12px; align-self:flex-start; background:#b9986a !important; color:#1e3a3e !important; font-size:14px !important; font-weight:700 !important; letter-spacing:2px !important; text-transform:uppercase !important; padding:18px 34px !important; text-decoration:none !important; transition:background 0.25s; }
+.video-section .video-cta:hover { background:#cbb084 !important; }
+@media(max-width:1024px) { .video-section { grid-template-columns:1fr !important; gap:36px !important; padding:56px 40px 16px !important; } }
 @media(max-width:768px) {
-  .video-section { padding:64px 24px 8px; }
-  .video-frame { max-width:420px; margin:0 auto; padding:6px; }
-  .claire-video-desktop { display:none !important; }
-  .claire-video-mobile { display:block !important; max-height:82vh; object-fit:contain; }
+  .video-section { padding:48px 24px 8px !important; gap:30px !important; }
+  .video-section .video-frame { max-width:400px !important; margin:0 auto !important; padding:6px !important; }
+  .video-section .video-frame::after { right:-9px; bottom:-9px; }
+  .video-section .video-frame video.claire-video-desktop { display:none !important; }
+  .video-section .video-frame video.claire-video-mobile { display:block !important; max-height:78vh !important; object-fit:contain; }
+  .video-section .video-areas { grid-template-columns:1fr !important; }
+  .video-section .video-cta { align-self:stretch; justify-content:center; }
 }
 
 /* ── Legibilidad publico adulto: letra clara, sin excederse ── */
@@ -556,15 +570,25 @@ h1.hero-name.hero-name { color:#f0ece4; }
 
 <!-- MEET CLAIRE VIDEO -->
 <section class="video-section">
-  <div class="section-label reveal">Meet Claire</div>
-  <h2 class="video-title reveal reveal-d1">A Word From Claire</h2>
-  <div class="video-frame reveal reveal-d2">
+  <div class="video-frame reveal">
     <video class="claire-video-desktop" controls playsinline preload="metadata" aria-label="Video: Claire Melehani introduces her practice">
       <source src="https://vid.cdn-website.com/9df80dfc/videos/9088def0-f669-411b-80b6-4d3640a7b384_Claire-s-web-video-V3-v.mp4#t=0.1" type="video/mp4">
     </video>
     <video class="claire-video-mobile" controls playsinline preload="metadata" aria-label="Video: Claire Melehani introduces her practice">
       <source src="https://vid.cdn-website.com/9df80dfc/videos/8140c953-7e75-4988-8cbe-e8ec701b8fe7_Claire-s-web-video-MOBILE-v.mp4#t=0.1" type="video/mp4">
     </video>
+  </div>
+  <div class="video-copy">
+    <div class="section-label reveal reveal-d1">Meet Claire</div>
+    <h2 class="video-title reveal reveal-d2">A Word From <em>Claire</em></h2>
+    <p class="video-intro reveal reveal-d3">Claire Melehani focuses on complex litigation for high-net-worth individuals, executives, and companies throughout California.</p>
+    <ul class="video-areas reveal reveal-d4">
+      <li>Business and commercial disputes</li>
+      <li>Trust and estate litigation</li>
+      <li>Employment law</li>
+      <li>Real estate litigation</li>
+    </ul>
+    <a href="https://mclellanlawgroup.lawbrokr.com/?landed_url=https%3A%2F%2Fwww.mclellanlawgroup.com%2Fclaire-melehani&engaged_url=https%3A%2F%2Fwww.mclellanlawgroup.com%2Fcontact-us" class="video-cta reveal reveal-d5">Schedule a Consultation <span>→</span></a>
   </div>
 </section>
 
