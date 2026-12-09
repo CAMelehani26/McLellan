@@ -230,8 +230,17 @@ def schema(path, madre=None, nombre_madre=None, etiqueta=None):
     # BreadcrumbList y dos Service, uno de cada version.
     if madre:
         excluir += ['"BreadcrumbList"', '"@type": "Service"']
+    # Se mira solo el @type de arriba de cada bloque. Antes se buscaba el texto
+    # "LegalService" en todo el bloque, y eso tiraba tambien el Service, que lo
+    # nombra adentro de provider (GEO 8/12, MEDIUM 5).
+    def tipo(b):
+        try:
+            return json.loads(re.sub(r'^<script[^>]*>|</script>$', '', b.strip())).get('@type')
+        except ValueError:
+            return None
+    excluir_t = {'LegalService'} | ({'BreadcrumbList', 'Service'} if madre else set())
     bloques = [b for b in re.findall(r'<script type="application/ld\+json">.*?</script>', head, re.S)
-               if not any(e in b for e in excluir)]
+               if tipo(b) not in excluir_t]
 
     if madre:
         slug = SLUGS.get(os.path.splitext(os.path.basename(path))[0],
@@ -252,8 +261,7 @@ def schema(path, madre=None, nombre_madre=None, etiqueta=None):
             "name": etiqueta,
             "serviceType": etiqueta,
             "url": raiz + slug,
-            "provider": {"@type": "LegalService", "name": "McLellan Law Group LLP",
-                         "url": raiz},
+            "provider": {"@id": raiz + "/#firm"},
             "areaServed": [
                 {"@type": "City", "name": "Saratoga"},
                 {"@type": "AdministrativeArea", "name": "Santa Clara County"},
