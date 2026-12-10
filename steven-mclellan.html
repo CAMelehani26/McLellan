@@ -485,6 +485,25 @@ h1.hero-name.hero-name { color:#f0ece4; }
 /* Fila de perfiles: legible sobre el verde y en una sola linea si entra. */
 .hero-contact { gap:14px 26px !important; margin-top:30px !important; }
 .hero-contact a { font-size:14px !important; color:rgba(255,255,255,0.75) !important; }
+
+/* Video del hero: tapa la foto cuando empieza a reproducir. */
+.hero-photo .hero-video {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 20%;
+  opacity:0; transition:opacity 0.6s ease; display:block;
+}
+.hero-photo .hero-video.on { opacity:1; }
+/* El degradado y el marco dorado quedan encima del video, igual que sobre la foto. */
+.hero-photo::before { z-index:1; }
+.hero-photo::after { z-index:2; }
+.hero-sound {
+  position:absolute; z-index:3; left:70px; bottom:70px; display:none;
+  background:rgba(30,58,62,0.75); color:#f0ece4; border:1.5px solid #b9986a; border-radius:24px;
+  font-family:'Barlow',sans-serif; font-size:14px; font-weight:600; letter-spacing:1px;
+  padding:10px 18px; cursor:pointer;
+}
+.hero-sound.on { display:inline-block; }
+.hero-sound:hover { background:#b9986a; color:#1e3a3e; }
+@media(max-width:768px) { .hero-sound { left:20px; bottom:20px; } }
 </style>
 <script src="/assets/barra-progreso.js" defer></script>
 </head>
@@ -579,7 +598,26 @@ h1.hero-name.hero-name { color:#f0ece4; }
 <section class="hero">
   <div class="hero-photo">
     <img src="https://irp.cdn-website.com/9df80dfc/dms3rep/multi/steven_mclellan_attorney.jpg" alt="Steven McLellan, co-founder and partner of McLellan Law Group, LLP, a litigation firm in Saratoga, California" class="reveal">
+    <video class="hero-video" muted loop playsinline preload="none" poster="https://irp.cdn-website.com/9df80dfc/dms3rep/multi/steven_mclellan_attorney.jpg" data-desktop="https://vid.cdn-website.com/9df80dfc/videos/f7b2d1a0-2e96-4658-af66-1e51effbbcea_Steven-s-web-video-V2-v.mp4" data-mobile="https://vid.cdn-website.com/9df80dfc/videos/a6daffa8-173e-4b0c-a8f1-77b3617cfde1_Steven-s-web-video-mobile-v.mp4" aria-label="Video introduction from Steven McLellan"></video>
+    <button type="button" class="hero-sound" aria-pressed="false">Sound on</button>
   </div>
+  <script>
+  // Un solo video segun el ancho: el vertical en celular, el horizontal en
+  // computadora. Arranca sin sonido (los navegadores no dejan otra cosa) y el
+  // boton lo activa. Si el video no carga, queda la foto.
+  (function(){
+    var v=document.querySelector('.hero-video'); if(!v) return;
+    var b=document.querySelector('.hero-sound');
+    var src=window.matchMedia('(max-width:768px)').matches ? v.dataset.mobile : v.dataset.desktop;
+    v.src=src;
+    v.addEventListener('playing', function(){ v.classList.add('on'); if(b) b.classList.add('on'); });
+    v.play().catch(function(){});
+    if(b) b.addEventListener('click', function(){
+      v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.play().catch(function(){}); }
+      b.textContent=v.muted?'Sound on':'Sound off'; b.setAttribute('aria-pressed', String(!v.muted));
+    });
+  })();
+  </script>
   <div class="hero-info">
     <div class="breadcrumb reveal reveal-d1">Our Team &nbsp;/&nbsp; <em>Co-Founder</em></div>
     <h1 class="hero-name reveal reveal-d2"><span class="first">Steven</span>McLellan</h1>
