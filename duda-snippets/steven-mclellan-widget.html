@@ -327,23 +327,33 @@ html, body { overflow-x:hidden; }
 }
 #mlg-steven-mclellan .hero-contact { gap:14px 26px !important; margin-top:30px !important; }
 #mlg-steven-mclellan .hero-contact a { font-size:14px !important; color:rgba(255,255,255,0.75) !important; }
-#mlg-steven-mclellan .hero-photo .hero-video {
-  position:absolute !important; inset:0; width:100% !important; height:100% !important; object-fit:cover; object-position:center 20%;
-  opacity:0; transition:opacity 0.6s ease; display:block !important;
+#mlg-steven-mclellan .video-section { box-sizing:border-box !important; width:100% !important; max-width:1400px !important; margin:0 auto !important; padding:64px 80px 24px !important; display:grid !important; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr) !important; gap:56px !important; align-items:center !important; text-align:left !important; }
+#mlg-steven-mclellan .video-section *, #mlg-steven-mclellan .video-section *::before, #mlg-steven-mclellan .video-section *::after { box-sizing:border-box; }
+#mlg-steven-mclellan .video-section .video-frame { position:relative !important; border:1px solid rgba(201,169,110,0.55) !important; padding:10px !important; background:rgba(0,0,0,0.18) !important; margin:0 !important; width:100% !important; }
+#mlg-steven-mclellan .video-section .video-frame::after { content:''; position:absolute !important; right:-14px; bottom:-14px; width:42% !important; height:42% !important; border-right:2px solid #b9986a !important; border-bottom:2px solid #b9986a !important; pointer-events:none; }
+#mlg-steven-mclellan .video-section .video-frame video { width:100% !important; height:auto !important; display:block !important; background:#0f2326 !important; margin:0 !important; }
+#mlg-steven-mclellan .video-section .video-frame video.steven-video-mobile { display:none !important; }
+#mlg-steven-mclellan .video-section .video-copy { display:flex !important; flex-direction:column; }
+#mlg-steven-mclellan .video-section .section-label { margin:0 0 16px !important; text-align:left !important; }
+#mlg-steven-mclellan .video-section h2.video-title { font-family:'DM Serif Display',serif !important; font-weight:400 !important; font-style:normal !important; text-transform:none !important; letter-spacing:0 !important; font-size:clamp(30px, 2.8vw, 42px) !important; line-height:1.15 !important; color:#f0ece4 !important; margin:0 0 18px !important; text-align:left !important; }
+#mlg-steven-mclellan .video-section h2.video-title em { font-style:italic !important; color:#c9a96e !important; }
+#mlg-steven-mclellan .video-section .video-intro { font-size:17px !important; line-height:1.65 !important; color:rgba(240,236,228,0.82) !important; margin:0 0 26px !important; }
+#mlg-steven-mclellan .video-section .video-areas { list-style:none !important; margin:0 0 30px !important; padding:22px 0 0 !important; border-top:1px solid rgba(201,169,110,0.35) !important; display:grid !important; grid-template-columns:1fr 1fr !important; gap:14px 20px !important; }
+#mlg-steven-mclellan .video-section .video-areas li { position:relative !important; padding-left:18px !important; font-size:15px !important; line-height:1.4 !important; color:#f0ece4 !important; font-weight:500 !important; margin:0 !important; }
+#mlg-steven-mclellan .video-section .video-areas li::before { content:''; position:absolute !important; left:0; top:8px; width:7px !important; height:7px !important; background:#b9986a !important; transform:rotate(45deg); }
+#mlg-steven-mclellan .video-section .video-cta { display:inline-flex !important; align-items:center; gap:12px !important; align-self:flex-start; background:#b9986a !important; color:#1e3a3e !important; font-size:14px !important; font-weight:700 !important; letter-spacing:2px !important; text-transform:uppercase !important; padding:18px 34px !important; text-decoration:none !important; transition:background 0.25s; }
+#mlg-steven-mclellan .video-section .video-cta:hover { background:#cbb084 !important; }
+@media(max-width:1024px) {
+#mlg-steven-mclellan .video-section { grid-template-columns:1fr !important; gap:36px !important; padding:56px 40px 16px !important; }
 }
-#mlg-steven-mclellan .hero-photo .hero-video.on { opacity:1; }
-#mlg-steven-mclellan .hero-photo::before { z-index:1; }
-#mlg-steven-mclellan .hero-photo::after { z-index:2; }
-#mlg-steven-mclellan .hero-sound {
-  position:absolute !important; z-index:3; left:70px; bottom:70px; display:none !important;
-  background:rgba(30,58,62,0.75) !important; color:#f0ece4 !important; border:1.5px solid #b9986a !important; border-radius:24px !important;
-  font-family:'Barlow',sans-serif !important; font-size:14px !important; font-weight:600 !important; letter-spacing:1px !important;
-  padding:10px 18px !important; cursor:pointer;
-}
-#mlg-steven-mclellan .hero-sound.on { display:inline-block !important; }
-#mlg-steven-mclellan .hero-sound:hover { background:#b9986a !important; color:#1e3a3e !important; }
 @media(max-width:768px) {
-#mlg-steven-mclellan .hero-sound { left:20px; bottom:20px; }
+#mlg-steven-mclellan .video-section { padding:48px 24px 8px !important; gap:30px !important; }
+#mlg-steven-mclellan .video-section .video-frame { max-width:400px !important; margin:0 auto !important; padding:6px !important; }
+#mlg-steven-mclellan .video-section .video-frame::after { right:-9px; bottom:-9px; }
+#mlg-steven-mclellan .video-section .video-frame video.steven-video-desktop { display:none !important; }
+#mlg-steven-mclellan .video-section .video-frame video.steven-video-mobile { display:block !important; max-height:78vh !important; object-fit:contain; }
+#mlg-steven-mclellan .video-section .video-areas { grid-template-columns:1fr !important; }
+#mlg-steven-mclellan .video-section .video-cta { align-self:stretch; justify-content:center; }
 }
 
 /* Misma receta que el widget del Appellate Digest, que en Duda funciona bien:
@@ -379,10 +389,7 @@ html, body { overflow-x:hidden; }
 <section class="hero">
   <div class="hero-photo">
     <img src="https://irp.cdn-website.com/9df80dfc/dms3rep/multi/steven_mclellan_attorney.jpg" alt="Steven McLellan, co-founder and partner of McLellan Law Group, LLP, a litigation firm in Saratoga, California" class="reveal">
-    <video class="hero-video" muted loop playsinline preload="none" poster="https://irp.cdn-website.com/9df80dfc/dms3rep/multi/steven_mclellan_attorney.jpg" data-desktop="https://vid.cdn-website.com/9df80dfc/videos/f7b2d1a0-2e96-4658-af66-1e51effbbcea_Steven-s-web-video-V2-v.mp4" data-mobile="https://vid.cdn-website.com/9df80dfc/videos/a6daffa8-173e-4b0c-a8f1-77b3617cfde1_Steven-s-web-video-mobile-v.mp4" aria-label="Video introduction from Steven McLellan"></video>
-    <button type="button" class="hero-sound" aria-pressed="false">Sound on</button>
   </div>
-  
   <div class="hero-info">
     <div class="breadcrumb reveal reveal-d1">Our Team &nbsp;/&nbsp; <em>Co-Founder</em></div>
     <h1 class="hero-name reveal reveal-d2"><span class="first">Steven</span>McLellan</h1>
@@ -405,6 +412,30 @@ html, body { overflow-x:hidden; }
       <a href="https://www.avvo.com/attorneys/95070-ca-steven-mclellan-4851289.html" target="_blank" rel="noopener">Avvo</a>
       <a href="https://apps.calbar.ca.gov/attorney/Licensee/Detail/311395" target="_blank" rel="noopener">State Bar</a>
     </div>
+  </div>
+</section>
+
+<!-- MEET STEVEN VIDEO -->
+<section class="video-section">
+  <div class="video-frame reveal">
+    <video class="steven-video-desktop" controls playsinline preload="metadata" aria-label="Video: Steven McLellan introduces his practice">
+      <source src="https://vid.cdn-website.com/9df80dfc/videos/f7b2d1a0-2e96-4658-af66-1e51effbbcea_Steven-s-web-video-V2-v.mp4#t=0.1" type="video/mp4">
+    </video>
+    <video class="steven-video-mobile" controls playsinline preload="metadata" aria-label="Video: Steven McLellan introduces his practice">
+      <source src="https://vid.cdn-website.com/9df80dfc/videos/a6daffa8-173e-4b0c-a8f1-77b3617cfde1_Steven-s-web-video-mobile-v.mp4#t=0.1" type="video/mp4">
+    </video>
+  </div>
+  <div class="video-copy">
+    <div class="section-label reveal reveal-d1">Meet Steven</div>
+    <h2 class="video-title reveal reveal-d2">A Word From <em>Steven</em></h2>
+    <p class="video-intro reveal reveal-d3">Steven McLellan represents businesses and individuals in litigation throughout Silicon Valley and the Bay Area.</p>
+    <ul class="video-areas reveal reveal-d4">
+      <li>Business litigation</li>
+      <li>Employment litigation</li>
+      <li>Estate and trust litigation</li>
+      <li>California civil appeals</li>
+    </ul>
+    <a href="https://mclellanlawgroup.lawbrokr.com/?landed_url=https%3A%2F%2Fwww.mclellanlawgroup.com%2Fsteven-mclellan&engaged_url=https%3A%2F%2Fwww.mclellanlawgroup.com%2Fcontact-us" class="video-cta reveal reveal-d5">Schedule a Consultation <span>→</span></a>
   </div>
 </section>
 
@@ -555,23 +586,6 @@ html, body { overflow-x:hidden; }
 </div>
 
 <script>
-
-  // Un solo video segun el ancho: el vertical en celular, el horizontal en
-  // computadora. Arranca sin sonido (los navegadores no dejan otra cosa) y el
-  // boton lo activa. Si el video no carga, queda la foto.
-  (function(){
-    var v=document.querySelector('.hero-video'); if(!v) return;
-    var b=document.querySelector('.hero-sound');
-    var src=window.matchMedia('(max-width:768px)').matches ? v.dataset.mobile : v.dataset.desktop;
-    v.src=src;
-    v.addEventListener('playing', function(){ v.classList.add('on'); if(b) b.classList.add('on'); });
-    v.play().catch(function(){});
-    if(b) b.addEventListener('click', function(){
-      v.muted=!v.muted; if(!v.muted){ v.currentTime=0; v.play().catch(function(){}); }
-      b.textContent=v.muted?'Sound on':'Sound off'; b.setAttribute('aria-pressed', String(!v.muted));
-    });
-  })();
-  
 
 // El acordeon que arranca abierto se mide solo. Una altura fija se queda corta
 // cuando cambia la fuente, el tamano de letra o el ancho de la columna.
