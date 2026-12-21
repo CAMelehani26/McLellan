@@ -29,13 +29,11 @@ excepciones que puedas conocer.
 
 ---
 
-## Frase 2 — la que más riesgo tiene
+## Frase 2 — APLICADA LA VERSION CONSERVADORA
 
-> "That cuts both ways: if the handbook says the time carries over, or you
-> were told in writing that it would be paid out, the company is usually held
-> to what it wrote."
+> ~~"...the company is usually held to what it wrote."~~  (texto anterior)
 
-**Qué afirma:** que una promesa escrita obliga al empleador.
+**Qué afirmaba:** que una promesa escrita obliga al empleador.
 
 **Por qué la marco:** "usually held to what it wrote" suena más fuerte de lo
 que probablemente corresponde. No contempla que una política con cláusula
@@ -43,11 +41,15 @@ expresa de caducidad puede ser válida, ni que las políticas suelen poder
 modificarse hacia adelante. Un lector puede entender que tiene un reclamo
 asegurado porque el manual dice algo.
 
-**Alternativa más conservadora:**
+**Ya aplicada en el mail y en el post de GBP.** Texto actual:
 
 > "That cuts both ways: if the handbook says the time carries over, or you
 > were told in writing that it would be paid out, what the company put in
-> writing is where the answer starts."
+> writing is where the answer starts. It will not be settled by what someone
+> told you in a hallway in December."
+
+Sigue pendiente de confirmar la **Frase 1**, que es la afirmación de fondo
+sobre la ley de Texas.
 
 ---
 

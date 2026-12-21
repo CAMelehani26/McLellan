@@ -58,7 +58,7 @@ The Lange Firm — Houston, TX
 
 Still have vacation days left? December 31 is close.
 
-In Texas there's generally no law forcing an employer to pay out time you didn't take. What governs is the policy and what you were promised in writing — which cuts both ways. If the handbook says it carries over, the company is usually held to that.
+In Texas there's generally no law forcing an employer to pay out time you didn't take. What governs is the policy and what you were promised in writing — which cuts both ways. If the handbook says it carries over, that's where the answer starts.
 
 Screenshot your balance this week, while it still shows.
 
