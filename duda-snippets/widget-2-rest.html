@@ -70,19 +70,22 @@
   background:#c9a96e !important; opacity:0.5 !important; width:32px !important;
 }
 @keyframes mlgRibbon { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes mlgRibbonRev { from { transform:translateX(-50%); } to { transform:translateX(0); } }
 .mlg-ribbon {
   overflow:hidden !important; background:#faf8f3 !important;
   border-top:1px solid rgba(201,169,110,0.6) !important; border-bottom:1px solid rgba(201,169,110,0.6) !important;
-  margin-left:calc(-50vw + 50%) !important; width:100vw !important; padding:12px 0 !important;
+  margin-left:calc(-50vw + 50%) !important; width:100vw !important; padding:10px 0 !important;
+  display:flex !important; flex-direction:column !important; gap:4px !important;
 }
 .mlg-ribbon-track { display:flex !important; width:max-content !important; animation:mlgRibbon 70s linear infinite; }
+.mlg-ribbon-track.mlg-ribbon-rev { animation:mlgRibbonRev 70s linear infinite; }
 .mlg-ribbon-track span {
   font-family:'Barlow Condensed',sans-serif !important; font-size:clamp(16px,2.2vw,26px) !important;
   font-weight:700 !important; letter-spacing:1.5px !important; text-transform:uppercase !important;
   white-space:nowrap !important; color:#1e3a3e !important; padding:0 18px !important; line-height:1.3 !important;
 }
 .mlg-ribbon-track .mlg-rdot { color:#b8933a !important; padding:0 !important; }
-@media (prefers-reduced-motion: reduce) { .mlg-ribbon-track { animation:none !important; } }
+@media (prefers-reduced-motion: reduce) { .mlg-ribbon-track, .mlg-ribbon-track.mlg-ribbon-rev { animation:none !important; } }
 .mlg-about p { font-size:20px !important; line-height:1.85 !important; color:#3a5254 !important; font-weight:500 !important; max-width:1120px !important; margin:0 auto !important; text-align:justify !important; }
 .mlg-practices { padding:48px 24px !important; background:#1e3a3e !important; }
 .mlg-practices-inner { max-width:960px !important; margin:0 auto !important; }
@@ -299,7 +302,7 @@
      </h2>
     </div>
     <p class="mlg-fade mlg-d2">
-     McLellan Law Group is a Saratoga-based litigation firm known for efficient strategies and tireless effort. We represent businesses, executives, and families in employment disputes, civil litigation, trust and probate matters, and more — delivering results across Silicon Valley and the Bay Area.
+     McLellan Law Group is a Saratoga-based litigation firm known for efficient strategies and tireless effort. We represent businesses, executives, and families in employment disputes, civil litigation, trust and probate matters, and more — serving clients across Silicon Valley and the Bay Area.
     </p>
    </div>
   </section>
@@ -476,7 +479,7 @@
    <div class="mlg-home-results-inner">
     <div class="mlg-section-header mlg-fade">
      <div class="mlg-eyebrow">
-      Track Record
+      Representative Matters
      </div>
      <h2>
       Notable Results
@@ -660,7 +663,8 @@
    </div>
   </section>
   <div class="mlg-ribbon" role="region" aria-label="Firm highlights">
-   <div class="mlg-ribbon-track"><div style="display:flex"><span>Super Lawyers Rising Stars</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Super Lawyers Rising Stars</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span></div><div style="display:flex" aria-hidden="true"><span>Super Lawyers Rising Stars</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Super Lawyers Rising Stars</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span></div></div>
+   <div class="mlg-ribbon-track"><div style="display:flex"><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span></div><div style="display:flex" aria-hidden="true"><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span></div></div>
+   <div class="mlg-ribbon-track mlg-ribbon-rev"><div style="display:flex"><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span></div><div style="display:flex" aria-hidden="true"><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span></div></div>
   </div>
   <section class="mlg-why-us">
    <div class="mlg-why-us-inner">
@@ -668,7 +672,7 @@
      Why McLellan Law Group
     </div>
     <h2 class="mlg-why-us-title mlg-fade mlg-d1">
-     Results-Driven.
+     Direct, Honest Communication.
      <em>Personally Invested.</em>
     </h2>
     <div class="mlg-why-us-grid">
@@ -690,7 +694,7 @@
       <div class="mlg-why-us-num">
        03
       </div>
-      <strong>Proven Track Record</strong>
+      <strong>Thorough Preparation</strong>
       <span>From employment disputes to business litigation to trust and probate matters, our attorneys have secured favorable outcomes across Silicon Valley.</span>
      </div>
      <div class="mlg-why-us-item mlg-fade mlg-d4">
