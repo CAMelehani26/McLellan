@@ -17,10 +17,6 @@
   0%   { width:0; opacity:0; }
   100% { width:40px; opacity:1; }
 }
-@keyframes mlgBreath {
-  0%, 100% { box-shadow:0 0 0 0 rgba(201,169,110,0.0), 0 4px 14px rgba(0,0,0,0.2); transform:scale(1); }
-  50%      { box-shadow:0 0 44px 14px rgba(201,169,110,0.85), 0 4px 18px rgba(0,0,0,0.25); transform:scale(1.06); }
-}
 .mlg-stats-bar {
   background:#1e3a3e !important;
   padding:0 24px !important;
@@ -73,35 +69,23 @@
   content:'' !important; flex:1 !important; height:1px !important;
   background:#c9a96e !important; opacity:0.5 !important; width:32px !important;
 }
-@keyframes mlgScrollRight { from { transform:translateX(0); } to { transform:translateX(-50%); } }
-@keyframes mlgScrollLeft  { from { transform:translateX(-50%); } to { transform:translateX(0); } }
-.mlg-marquee-wrap {
-  overflow:hidden !important;
-  margin-bottom:32px !important;
-  display:flex !important; flex-direction:column !important; gap:8px !important;
-  margin-left:calc(-50vw + 50%) !important;
-  width:100vw !important;
+@keyframes mlgRibbon { from { transform:translateX(0); } to { transform:translateX(-50%); } }
+@keyframes mlgRibbonRev { from { transform:translateX(-50%); } to { transform:translateX(0); } }
+.mlg-ribbon {
+  overflow:hidden !important; background:#faf8f3 !important;
+  border-top:1px solid rgba(201,169,110,0.6) !important; border-bottom:1px solid rgba(201,169,110,0.6) !important;
+  margin-left:calc(-50vw + 50%) !important; width:100vw !important; padding:10px 0 !important;
+  display:flex !important; flex-direction:column !important; gap:4px !important;
 }
-.mlg-marquee-row { display:flex !important; width:max-content !important; }
-.mlg-marquee-right .mlg-marquee-track { display:flex !important; align-items:center !important; animation:mlgScrollLeft 30s linear infinite; }
-.mlg-marquee-left  .mlg-marquee-track { display:flex !important; align-items:center !important; animation:mlgScrollRight 30s linear infinite; }
-.mlg-marquee-track span, .mlg-marquee-track em {
-  font-family:'Barlow Condensed',sans-serif !important;
-  font-size:clamp(48px,8vw,100px) !important;
-  font-weight:800 !important; letter-spacing:-2px !important;
-  text-transform:uppercase !important;
-  white-space:nowrap !important; padding:0 24px !important;
-  line-height:1.35 !important; color:#1e3a3e !important;
+.mlg-ribbon-track { display:flex !important; width:max-content !important; animation:mlgRibbon 70s linear infinite; }
+.mlg-ribbon-track.mlg-ribbon-rev { animation:mlgRibbonRev 70s linear infinite; }
+.mlg-ribbon-track span {
+  font-family:'Barlow Condensed',sans-serif !important; font-size:clamp(16px,2.2vw,26px) !important;
+  font-weight:700 !important; letter-spacing:1.5px !important; text-transform:uppercase !important;
+  white-space:nowrap !important; color:#1e3a3e !important; padding:0 18px !important; line-height:1.3 !important;
 }
-.mlg-marquee-track em {
-  font-style:italic !important;
-  font-family:'DM Serif Display',serif !important;
-  font-weight:400 !important; text-transform:none !important; letter-spacing:-1px !important;
-  background:linear-gradient(90deg,#c9a96e 0%,#f0d898 40%,#c9a96e 60%,#b8933a 100%) !important;
-  -webkit-background-clip:text !important; background-clip:text !important;
-  -webkit-text-fill-color:transparent !important;
-}
-.mlg-mdot { color:#c9a96e !important; font-size:clamp(32px,5vw,64px) !important; font-weight:300 !important; padding:0 4px !important; letter-spacing:0 !important; }
+.mlg-ribbon-track .mlg-rdot { color:#b8933a !important; padding:0 !important; }
+@media (prefers-reduced-motion: reduce) { .mlg-ribbon-track, .mlg-ribbon-track.mlg-ribbon-rev { animation:none !important; } }
 .mlg-about p { font-size:20px !important; line-height:1.85 !important; color:#3a5254 !important; font-weight:500 !important; max-width:1120px !important; margin:0 auto !important; text-align:justify !important; }
 .mlg-practices { padding:48px 24px !important; background:#1e3a3e !important; }
 .mlg-practices-inner { max-width:960px !important; margin:0 auto !important; }
@@ -189,6 +173,7 @@
 .mlg-testimonial-card .mlg-quote { font-family:'Barlow',sans-serif !important; font-size:15px !important; line-height:1.7 !important; color:rgba(255,255,255,0.85) !important; margin-bottom:24px !important; font-weight:500 !important; text-align:left !important; }
 .mlg-testimonial-card .mlg-quote strong { font-style:normal !important; font-weight:600 !important; }
 .mlg-testimonial-card .mlg-author { font-size:12px !important; font-weight:600 !important; color:rgba(255,255,255,0.5) !important; text-transform:uppercase !important; letter-spacing:1.5px !important; }
+.mlg-testi-disclaimer { margin:20px auto 0 !important; max-width:760px !important; font-size:13px !important; font-style:italic !important; line-height:1.6 !important; color:#5a6c6e !important; text-align:center !important; }
 .mlg-carousel-nav { display:flex !important; align-items:center !important; justify-content:center !important; gap:20px !important; margin-top:28px !important; }
 .mlg-carousel-arrow { background:none !important; border:1px solid #ccc !important; border-radius:50% !important; width:36px !important; height:36px !important; font-size:18px !important; color:#1e3a3e !important; cursor:pointer !important; display:flex !important; align-items:center !important; justify-content:center !important; }
 .mlg-carousel-arrow:hover { border-color:#c9a96e !important; background:#c9a96e !important; color:#fff !important; }
@@ -213,11 +198,12 @@
 .mlg-cta-banner p { font-size:15px !important; color:rgba(255,255,255,0.65) !important; margin-bottom:40px !important; font-weight:300 !important; line-height:1.7 !important; max-width:90% !important; margin-left:auto !important; margin-right:auto !important; }
 .mlg-btn-cta {
   display:inline-flex !important; align-items:center !important; gap:10px !important;
-  background:linear-gradient(180deg,#e8cc8a 0%,#c9a96e 55%,#b8933a 100%) !important;
+  background:#bf9a50 !important; background-color:#bf9a50 !important;
   color:#1e3a3e !important; font-weight:700 !important; font-size:15px !important;
   padding:15px 36px !important; border-radius:32px !important; text-decoration:none !important;
-  animation:mlgBreath 3.8s ease-in-out infinite !important;
+  transition:background .2s !important;
 }
+.mlg-btn-cta:hover { background:#c9a96e !important; background-color:#c9a96e !important; }
 @media(min-width:769px) {
   .mlg-stats-bar { padding:0 96px !important; }
   .mlg-stat-value { font-size:44px !important; }
@@ -273,7 +259,7 @@
  <div class="mlg-w2">
   <div class="mlg-stats-bar">
    <div class="mlg-stat-item">
-    <span class="mlg-stat-value" data-mlg-count="5.0" data-mlg-suffix="★">
+    <span class="mlg-stat-value">
      5.0★
     </span>
     <span class="mlg-stat-label">
@@ -281,8 +267,8 @@
     </span>
    </div>
    <div class="mlg-stat-item" data-mlg-delay="100">
-    <span class="mlg-stat-value" data-mlg-count="7" data-mlg-suffix="+">
-     7+
+    <span class="mlg-stat-value" data-mlg-count="9" data-mlg-suffix="">
+     9
     </span>
     <span class="mlg-stat-label">
      Practice Areas
@@ -315,214 +301,8 @@
       About McLellan Law Group
      </h2>
     </div>
-    <div class="mlg-marquee-wrap">
-     <div class="mlg-marquee-row mlg-marquee-right">
-      <div class="mlg-marquee-track">
-       <span>
-        AWARD WINNING
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        EXPERIENCED TRIAL ATTORNEYS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        DETAIL ORIENTED
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        PROVEN RESULTS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        AWARD WINNING
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        EXPERIENCED TRIAL ATTORNEYS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        DETAIL ORIENTED
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        PROVEN RESULTS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-      </div>
-      <div class="mlg-marquee-track" aria-hidden="true">
-       <span>
-        AWARD WINNING
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        EXPERIENCED TRIAL ATTORNEYS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        DETAIL ORIENTED
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        PROVEN RESULTS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        AWARD WINNING
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        EXPERIENCED TRIAL ATTORNEYS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        DETAIL ORIENTED
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <span>
-        PROVEN RESULTS
-       </span>
-       <span class="mlg-mdot">
-        ·
-       </span>
-      </div>
-     </div>
-     <div class="mlg-marquee-row mlg-marquee-left">
-      <div class="mlg-marquee-track">
-       <em>
-        Results Driven
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Client-Focused
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Strategic Advocacy
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Relentless Preparation
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Results Driven
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Client-Focused
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Strategic Advocacy
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Relentless Preparation
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-      </div>
-      <div class="mlg-marquee-track" aria-hidden="true">
-       <em>
-        Results Driven
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Client-Focused
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Strategic Advocacy
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Relentless Preparation
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Results Driven
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Client-Focused
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Strategic Advocacy
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-       <em>
-        Relentless Preparation
-       </em>
-       <span class="mlg-mdot">
-        ·
-       </span>
-      </div>
-     </div>
-    </div>
     <p class="mlg-fade mlg-d2">
-     McLellan Law Group is a Saratoga-based litigation firm known for efficient strategies and tireless effort. We represent businesses, executives, and families in employment disputes, civil litigation, trust and probate matters, and more — delivering results across Silicon Valley and the Bay Area.
+     McLellan Law Group is a Saratoga-based litigation firm known for efficient strategies and tireless effort. We represent businesses, executives, and families in employment disputes, civil litigation, trust and probate matters, and more — serving clients across Silicon Valley and the Bay Area.
     </p>
    </div>
   </section>
@@ -699,7 +479,7 @@
    <div class="mlg-home-results-inner">
     <div class="mlg-section-header mlg-fade">
      <div class="mlg-eyebrow">
-      Track Record
+      Representative Matters
      </div>
      <h2>
       Notable Results
@@ -879,15 +659,20 @@
       ›
      </button>
     </div>
+    <p class="mlg-testi-disclaimer">Testimonials reflect the experiences of individual clients. Past results do not guarantee future outcomes, and every matter turns on its own facts and law.</p>
    </div>
   </section>
+  <div class="mlg-ribbon" role="region" aria-label="Firm highlights">
+   <div class="mlg-ribbon-track"><div style="display:flex"><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span></div><div style="display:flex" aria-hidden="true"><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span><span>Employment</span><span class="mlg-rdot">·</span><span>Civil Litigation</span><span class="mlg-rdot">·</span><span>Trust &amp; Probate</span><span class="mlg-rdot">·</span><span>Fractional General Counsel</span><span class="mlg-rdot">·</span></div></div>
+   <div class="mlg-ribbon-track mlg-ribbon-rev"><div style="display:flex"><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span></div><div style="display:flex" aria-hidden="true"><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span><span>Trial &amp; Appellate Experience</span><span class="mlg-rdot">·</span><span>Saratoga &amp; Silicon Valley</span><span class="mlg-rdot">·</span><span>Attorney-Led, Start to Finish</span><span class="mlg-rdot">·</span></div></div>
+  </div>
   <section class="mlg-why-us">
    <div class="mlg-why-us-inner">
     <div class="mlg-why-us-eyebrow mlg-fade">
      Why McLellan Law Group
     </div>
     <h2 class="mlg-why-us-title mlg-fade mlg-d1">
-     Results-Driven.
+     Direct, Honest Communication.
      <em>Personally Invested.</em>
     </h2>
     <div class="mlg-why-us-grid">
@@ -909,7 +694,7 @@
       <div class="mlg-why-us-num">
        03
       </div>
-      <strong>Proven Track Record</strong>
+      <strong>Thorough Preparation</strong>
       <span>From employment disputes to business litigation to trust and probate matters, our attorneys have secured favorable outcomes across Silicon Valley.</span>
      </div>
      <div class="mlg-why-us-item mlg-fade mlg-d4">
@@ -945,15 +730,15 @@ var obs=new IntersectionObserver(function(entries){
 },{threshold:0.08});
 document.querySelectorAll('.mlg-fade,.mlg-pop').forEach(function(el){ obs.observe(el); });
 function mlgCount(el,target,isFloat,suffix){
-  var dur=1400,start=null;
-  function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/dur,1),ease=1-Math.pow(1-p,3),val=target*ease; el.textContent=(isFloat?val.toFixed(1):Math.round(val))+suffix; if(p<1) requestAnimationFrame(step); }
+  var dur=800,start=null,from=Math.max(target-5,0);
+  function step(ts){ if(!start) start=ts; var p=Math.min((ts-start)/dur,1),ease=1-Math.pow(1-p,3),val=from+(target-from)*ease; el.textContent=(isFloat?val.toFixed(1):Math.round(val))+suffix; if(p<1) requestAnimationFrame(step); }
   requestAnimationFrame(step);
 }
 function mlgShowStat(el){
   if(el.classList.contains('mlg-visible')) return;
   el.classList.add('mlg-visible');
   var v=el.querySelector('[data-mlg-count]');
-  if(v){ var t=parseFloat(v.getAttribute('data-mlg-count')),s=v.getAttribute('data-mlg-suffix')||'',f=v.getAttribute('data-mlg-count').indexOf('.')!==-1; mlgCount(v,t,f,s); }
+  if(v && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)){ var t=parseFloat(v.getAttribute('data-mlg-count')),s=v.getAttribute('data-mlg-suffix')||'',f=v.getAttribute('data-mlg-count').indexOf('.')!==-1; mlgCount(v,t,f,s); }
 }
 var sObs=new IntersectionObserver(function(entries){
   entries.forEach(function(e){
@@ -999,42 +784,42 @@ el.addEventListener('touchend',function(e){ if(Math.abs(sx-e.changedTouches[0].c
   "@graph": [
     {
       "@type": "Review",
-      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group", "url": "https://www.mclellanlawgroup.com"},
+      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group, LLP", "url": "https://www.mclellanlawgroup.com"},
       "author": {"@type": "Person", "name": "Anonymous"},
       "about": "Civil Litigation",
       "reviewBody": "I recommend Attorney Claire Melehani, whose efforts were immediate, determined, analytical, well considered, and constant. Throughout her personal and team efforts, Claire worked hard to build a strong, strategic, and effective case to ensure a positive resolution to an unfolding disruptive and stressful situation. Much appreciation and gratitude."
     },
     {
       "@type": "Review",
-      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group", "url": "https://www.mclellanlawgroup.com"},
+      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group, LLP", "url": "https://www.mclellanlawgroup.com"},
       "author": {"@type": "Person", "name": "Wendy"},
       "about": "Trust & Probate",
       "reviewBody": "We worked with Claire and Steven on a living trust issue that we had, and were very impressed with their professionalism and patience in handling everything. Claire was highly recommended from another firm we had reached out to, and we certainly understand why. The situation we were dealing with was complicated, but both Claire and Steven were quick to get all the facts and wonderful in helping us get a clear game plan figured out. It is reassuring to know that we can always reach out to them for additional help if needed."
     },
     {
       "@type": "Review",
-      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group", "url": "https://www.mclellanlawgroup.com"},
+      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group, LLP", "url": "https://www.mclellanlawgroup.com"},
       "author": {"@type": "Person", "name": "Benjamin"},
       "about": "Civil Litigation",
       "reviewBody": "Steven's legal expertise and sophistication were tremendous in resolving key issues in my case. Most important of all, Steven's ability to bring my case to settlement with eloquent presentation while keeping my focus on the bigger picture was most impressive to me. If ever needed, I would hire Steven for his services in a heartbeat."
     },
     {
       "@type": "Review",
-      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group", "url": "https://www.mclellanlawgroup.com"},
+      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group, LLP", "url": "https://www.mclellanlawgroup.com"},
       "author": {"@type": "Person", "name": "Jordan"},
       "about": "Civil Litigation",
       "reviewBody": "Claire and Steven are not only incredibly knowledgeable but very supportive. They won't simply recommend a course of action that will cost the most money, but actually consider the issues and advise you on what's best for YOU. I feel very fortunate I was able to work with them for a difficult issue!"
     },
     {
       "@type": "Review",
-      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group", "url": "https://www.mclellanlawgroup.com"},
+      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group, LLP", "url": "https://www.mclellanlawgroup.com"},
       "author": {"@type": "Person", "name": "Pete"},
       "about": "Civil Litigation",
       "reviewBody": "Claire was nothing short of incredible with how she represented me and my interests. She was always available, super prompt, organized, tactful, and strategic throughout the entire process. Claire was also very empathetic and practical which was super important at various times throughout my case and trial. Ultimately, Claire won me a large settlement and won my case. I would highly and confidently recommend Ms. Melehani to anyone and I would absolutely hire her again!"
     },
     {
       "@type": "Review",
-      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group", "url": "https://www.mclellanlawgroup.com"},
+      "itemReviewed": {"@type": "LegalService", "name": "McLellan Law Group, LLP", "url": "https://www.mclellanlawgroup.com"},
       "author": {"@type": "Person", "name": "Raffaello"},
       "about": "Family Law",
       "reviewBody": "Excellent Attorney, Amazing Human Being. I had the pleasure of being represented by Mrs. Melehani during a very dark and extremely litigious phase of my custody case. I've been dealing with a 6-year custody battle for my daughter, had a two-week trial, experts, custody evaluations....you name it. Claire went above and beyond to ensure no detail was missed in my very laborious and exhaustive case. Further, her candor was always professional and extremely empathetic which went a long way to making me feel I was in good hands."
