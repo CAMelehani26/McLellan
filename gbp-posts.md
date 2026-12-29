@@ -67,6 +67,28 @@ The Lange Firm — Houston, TX
 
 ---
 
+## Post 3 — Lo que firmaste al entrar (de "Can They Stop You From Taking That New Job?")
+
+**Estacional: enero, temporada de cambio de trabajo.**
+
+**Tipo:** What's new
+**Botón:** Learn more
+**URL del botón:** https://langefirm.com/home-one/contact/
+**Imagen:** 1200x900, 4:3
+
+### Versión corta
+
+New year, new job? Check what you signed on your first day.
+
+Somewhere in that hire packet you may have agreed to where you can work next, or who you can call after you leave. A non-compete isn't automatically binding — and isn't automatically worthless either. It depends on what it says.
+
+Ask HR for copies while you're still an employee. It's a much harder conversation after you resign.
+
+The Lange Firm — Houston, TX
+
+
+---
+
 ## Pendiente de confirmar
 
 Si las reglas del colegio de abogados de Texas exigen la leyenda de
