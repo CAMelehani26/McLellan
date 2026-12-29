@@ -89,6 +89,28 @@ The Lange Firm — Houston, TX
 
 ---
 
+## Post 4 — W-2 vs 1099 (de "A 1099 Arrived. Should It Have Been a W-2?")
+
+**Estacional: enero, cuando llegan los formularios.**
+
+**Tipo:** What's new
+**Botón:** Learn more
+**URL del botón:** https://langefirm.com/home-one/contact/
+**Imagen:** 1200x900, 4:3
+
+### Versión corta
+
+A 1099 is about to arrive. Should it have been a W-2?
+
+The form your company sends this month is it telling you, in writing, how it classified you. A contractor is supposed to be independent — own tools, own hours, other clients. If someone else decides all of that for you, the label may not match the job.
+
+It's not only a tax question. Overtime and workers' comp ride on it too.
+
+The Lange Firm — Houston, TX
+
+
+---
+
 ## Pendiente de confirmar
 
 Si las reglas del colegio de abogados de Texas exigen la leyenda de
